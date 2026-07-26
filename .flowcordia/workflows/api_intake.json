@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "0.1",
+  "id": "api_intake",
+  "name": "API intake",
+  "description": "Normalize an authenticated API request into a reviewed output shape.",
+  "labels": ["example", "api"],
+  "nodes": [
+    {
+      "id": "api_trigger",
+      "name": "Authenticated API",
+      "kind": "trigger",
+      "operation": "trigger.api",
+      "position": { "x": 80, "y": 180 },
+      "configuration": {}
+    },
+    {
+      "id": "normalize_payload",
+      "name": "Normalize payload",
+      "kind": "control",
+      "operation": "data.map",
+      "position": { "x": 390, "y": 180 },
+      "configuration": {
+        "mode": "replace",
+        "entries": [
+          { "target": "payload", "source": "", "required": true },
+          { "target": "template", "value": "api_intake" }
+        ]
+      }
+    },
+    {
+      "id": "output",
+      "name": "Return normalized output",
+      "kind": "output",
+      "operation": "output.return",
+      "position": { "x": 720, "y": 180 },
+      "configuration": {}
+    }
+  ],
+  "edges": [
+    {
+      "id": "api_trigger_to_normalize_payload",
+      "source": "api_trigger",
+      "target": "normalize_payload"
+    },
+    {
+      "id": "normalize_payload_to_output",
+      "source": "normalize_payload",
+      "target": "output"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "0.1",
+  "id": "scheduled_follow_up",
+  "name": "Scheduled follow-up",
+  "description": "Run every weekday, wait durably for one minute, and return the scheduled payload.",
+  "labels": ["example", "schedule"],
+  "nodes": [
+    {
+      "id": "schedule_trigger",
+      "name": "Weekday schedule",
+      "kind": "trigger",
+      "operation": "trigger.schedule",
+      "position": { "x": 80, "y": 180 },
+      "configuration": {
+        "cron": "0 9 * * 1-5",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "durable_wait",
+      "name": "Wait one minute",
+      "kind": "control",
+      "operation": "control.wait",
+      "position": { "x": 390, "y": 180 },
+      "configuration": {
+        "durationSeconds": 60
+      }
+    },
+    {
+      "id": "output",
+      "name": "Return scheduled output",
+      "kind": "output",
+      "operation": "output.return",
+      "position": { "x": 720, "y": 180 },
+      "configuration": {}
+    }
+  ],
+  "edges": [
+    {
+      "id": "schedule_trigger_to_durable_wait",
+      "source": "schedule_trigger",
+      "target": "durable_wait"
+    },
+    {
+      "id": "durable_wait_to_output",
+      "source": "durable_wait",
+      "target": "output"
+    }
+  ]
+}

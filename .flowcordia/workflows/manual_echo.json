@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "0.1",
+  "id": "manual_echo",
+  "name": "Manual echo",
+  "description": "Start manually and return the workflow input unchanged.",
+  "labels": ["example", "manual"],
+  "nodes": [
+    {
+      "id": "manual_trigger",
+      "name": "Manual trigger",
+      "kind": "trigger",
+      "operation": "trigger.manual",
+      "position": { "x": 120, "y": 180 },
+      "configuration": {}
+    },
+    {
+      "id": "output",
+      "name": "Return output",
+      "kind": "output",
+      "operation": "output.return",
+      "position": { "x": 460, "y": 180 },
+      "configuration": {}
+    }
+  ],
+  "edges": [
+    {
+      "id": "manual_trigger_to_output",
+      "source": "manual_trigger",
+      "target": "output"
+    }
+  ]
+}
