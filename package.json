@@ -1,0 +1,23 @@
+{
+  "name": "flowcordia-test-workflow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy:staging": "trigger deploy --env staging --api-url http://localhost:8030",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@flowcordia/runtime": "file:vendor/flowcordia-runtime",
+    "@flowcordia/workflow": "file:vendor/flowcordia-workflow",
+    "@trigger.dev/sdk": "4.5.0-rc.7",
+    "cron-parser": "4.9.0"
+  },
+  "devDependencies": {
+    "trigger.dev": "4.5.0-rc.7",
+    "typescript": "5.5.4"
+  },
+  "engines": {
+    "node": ">=20.20.2"
+  }
+}
