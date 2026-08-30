@@ -3,7 +3,7 @@ import { createTriggerRuntimeAdapters, executeFlowcordiaWorkflow } from "@flowco
 import type { WorkflowDefinition, JsonObject, JsonValue } from "@flowcordia/workflow";
 
 const workflow = {
-  "description": "Start manually and return the workflow input unchanged.",
+  "description": "Start manually and return the workflow input unchanged.\n\nFlowcordia beta acceptance mtfyfgs5",
   "edges": [
     {
       "id": "manual_trigger_to_output",
@@ -19,7 +19,8 @@ const workflow = {
   "name": "Manual echo",
   "nodes": [
     {
-      "configuration": {},
+      "configuration": {
+      },
       "id": "manual_trigger",
       "kind": "trigger",
       "name": "Manual trigger",
@@ -30,7 +31,8 @@ const workflow = {
       }
     },
     {
-      "configuration": {},
+      "configuration": {
+      },
       "id": "output",
       "kind": "output",
       "name": "Return output",
@@ -73,6 +75,7 @@ export const manual_echoTask = task({
   id: "flowcordia-manual_echo",
   run: async (payload: JsonValue, { ctx }) => {
     const flowcordiaNodeStates: Record<string, { operation: string; status: string }> = {};
+    const flowcordiaNodeTraces: Array<{ nodeId: string; operation: string; status: string; startedAt: string; completedAt: string; durationMs: number; message?: string }> = [];
     const adapters = createAdapters(ctx.run.id);
     const result = await executeFlowcordiaWorkflow(workflow, payload, adapters, {
       onTrace: async (trace) => {
@@ -80,10 +83,20 @@ export const manual_echoTask = task({
           operation: trace.operation,
           status: trace.status,
         };
+        flowcordiaNodeTraces.push({
+          nodeId: trace.nodeId,
+          operation: trace.operation,
+          status: trace.status,
+          startedAt: trace.startedAt,
+          completedAt: trace.completedAt,
+          durationMs: trace.durationMs,
+          ...(trace.message ? { message: trace.message } : {}),
+        });
         metadata.set("flowcordia", {
           schemaVersion: "0.1",
           workflowId: workflow.id,
           nodes: flowcordiaNodeStates,
+          traces: flowcordiaNodeTraces.slice(-100),
           updatedAt: new Date().toISOString(),
         });
       },
