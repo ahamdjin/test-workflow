@@ -1,32 +1,43 @@
 {
-  "schemaVersion": "0.1",
-  "id": "manual_echo",
-  "name": "Manual echo",
-  "description": "Start manually and return the workflow input unchanged.",
-  "labels": ["example", "manual"],
-  "nodes": [
-    {
-      "id": "manual_trigger",
-      "name": "Manual trigger",
-      "kind": "trigger",
-      "operation": "trigger.manual",
-      "position": { "x": 120, "y": 180 },
-      "configuration": {}
-    },
-    {
-      "id": "output",
-      "name": "Return output",
-      "kind": "output",
-      "operation": "output.return",
-      "position": { "x": 460, "y": 180 },
-      "configuration": {}
-    }
-  ],
+  "description": "Start manually and return the workflow input unchanged.\n\nFlowcordia beta acceptance mtfyfgs5",
   "edges": [
     {
       "id": "manual_trigger_to_output",
       "source": "manual_trigger",
       "target": "output"
     }
-  ]
+  ],
+  "id": "manual_echo",
+  "labels": [
+    "example",
+    "manual"
+  ],
+  "name": "Manual echo",
+  "nodes": [
+    {
+      "configuration": {
+      },
+      "id": "manual_trigger",
+      "kind": "trigger",
+      "name": "Manual trigger",
+      "operation": "trigger.manual",
+      "position": {
+        "x": 120,
+        "y": 180
+      }
+    },
+    {
+      "configuration": {
+      },
+      "id": "output",
+      "kind": "output",
+      "name": "Return output",
+      "operation": "output.return",
+      "position": {
+        "x": 460,
+        "y": 180
+      }
+    }
+  ],
+  "schemaVersion": "0.1"
 }
