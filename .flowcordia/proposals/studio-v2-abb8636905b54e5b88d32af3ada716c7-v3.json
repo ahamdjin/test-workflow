@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "0.1",
+  "proposalId": "studio-v2-abb8636905b54e5b88d32af3ada716c7-v3",
+  "rootWorkflowId": "manual_echo",
+  "baseCommitSha": "6d48ef3405698141e19ab0a761131159baf7d207",
+  "entries": [
+    {
+      "workflowId": "manual_echo",
+      "baseBlobSha": "85ea11bcb6e0375a572114c4597edd2da4ab46a2",
+      "workflowSha256": "8bc7c710bbe075d080413e7714735d2d709b400e57c7608cbaabebcf879f0abf",
+      "generatedArtifactSha256": "689eaac5eea29ae8136f0ab6feed3e05369fb4a1bd38813b825eac1e282c2f9a"
+    }
+  ],
+  "closureDigest": "0dfc9ec68c948b427fde5ce48c7706c23a1b73a58a4166d079a7fe2aa7a233fe"
+}
